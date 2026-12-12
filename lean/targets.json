@@ -33,11 +33,11 @@
         "locator": "Section Twelve, Problem Seventy-Two, page seventy",
         "path": "README.md",
         "prior_credit": "Bolsinov, Konyaev and Matveev derive the lower left matrix entry from the characteristic map on its regular set and pose the planar extension problem. They also identify the earlier general extension problem.",
-        "revision": "8c2f931631d953dd03e9b2074d58f35e5139a3ce",
-        "sha256": "deb2ad508b12daa22245d9079a8575a676ae859a427526fa20310899bb2b95f3"
+        "revision": "d4a5430865f31f9407e18705b3d04b1e881f8097",
+        "sha256": "cf398b54f02594ab2cf85dc3cf370dd39cc6ea0e7fc6d139ff7d2033580afc43"
       },
       "state": "preparing",
-      "target_digest": "788b609c450675f2b2efb0b2fe21e859dae1b2e5e01a3b2190d4c2c9f0f47582"
+      "target_digest": "79e92b48953f75ccc0ffa2bd92bd420f4f146ff8c69566cccd43bf569965fa7f"
     }
   }
 }
