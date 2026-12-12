@@ -24,6 +24,30 @@
           "value": "光滑延拓判据能判定哪些基点处秩为一的平面特征映射可通过伴随矩阵重构出局部光滑的 Nijenhuis 算子。"
         }
       },
+      "review": {
+        "boundary_cases": "The base point has a zero denominator. Quotient values and iterated partials are read on the dense open regular set. Smoothness and equality across the singular set are captured by the extension witness.",
+        "correspondence": {
+          "conclusion": "The target requires a local smooth extension exactly when every iterated coordinate partial satisfies a uniform bound and a two-point Taylor remainder estimate on the regular part of a common ball.",
+          "correspondence": "The quotient agrees with the planar lower left matrix entry on page sixty-nine. The extension predicate expresses the page seventy request, and the manuscript specifies the derivative estimates as its classification criterion.",
+          "definitions": "The characteristic map keeps the first coordinate and applies the input function in its second component. The denominator is the second coordinate partial. Finite words encode iterated coordinate differentiation of the quotient.",
+          "hypotheses": "The real plane domain is open and contains the base point. The input is smooth there. The second partial vanishes at the base point and the points where it is nonzero are dense in the domain.",
+          "reviewer": "site-review-BpO-S7lb2mUDuUVUM1DWLmJpYKrPb9RPb6vVcrn0Mbk",
+          "scope": "This is the separately numbered planar local question with the first characteristic coefficient as a coordinate. Problem Sixty-Eight asks about general characteristic maps and Problem Seventy-Three asks for local normal forms.",
+          "source_statement": "Problem Seventy-Two on page seventy asks to describe all smooth two-variable functions for which the indicated quotient extends smoothly, with a vanishing second partial at the base point and a dense open regular locus."
+        },
+        "dependencies": "The source identification uses the characteristic map convention and planar reconstruction in Section Twelve. The target uses Mathlib coordinate derivatives, smoothness of all finite orders and the product metric.",
+        "domains": "All functions are real-valued on subsets of the real plane. The regular set is taken inside the input open set, and the extension and estimates are both local to that set.",
+        "evidence": {
+          "audit_sha256": "323f4092266f4311a1a7834977d01fce0b9b5218ea6fd77114c8f16b63a24a50",
+          "owner_pull_request": 1,
+          "proposal_sha256": "28c4be9e37cf3624c31fe14f5c39e539064250b66f2c7e5c2169f772faa206ec"
+        },
+        "nonvacuity": "The derivative of the square of the second coordinate vanishes at the origin and is nonzero on a dense open set. Its quotient extends smoothly, and adding one to that input yields an unbounded quotient.",
+        "preparer": "site-publication-d4a5430865f31f9407e18705b3d04b1e881f8097",
+        "reviewer": "site-review-BpO-S7lb2mUDuUVUM1DWLmJpYKrPb9RPb6vVcrn0Mbk",
+        "source_sha256": "cf398b54f02594ab2cf85dc3cf370dd39cc6ea0e7fc6d139ff7d2033580afc43",
+        "target_digest": "79e92b48953f75ccc0ffa2bd92bd420f4f146ff8c69566cccd43bf569965fa7f"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "d4a5430865f31f9407e18705b3d04b1e881f8097",
         "sha256": "cf398b54f02594ab2cf85dc3cf370dd39cc6ea0e7fc6d139ff7d2033580afc43"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "79e92b48953f75ccc0ffa2bd92bd420f4f146ff8c69566cccd43bf569965fa7f"
     }
   }

@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $U\\subseteq\\mathbb R^2$ be open, let $p\\in U$, and let $f\\colon U\\to\\mathbb R$ be smooth.",
+      "id": "smooth-input",
+      "lean_fragment": "  let Point := ℝ × ℝ\n  let partialX : (Point → ℝ) → Point → ℝ :=\n    fun h p => deriv (fun t : ℝ => h (t, p.2)) p.1\n  let partialY : (Point → ℝ) → Point → ℝ :=\n    fun h p => deriv (fun t : ℝ => h (p.1, t)) p.2\n  ∀ (p : Point) (u : Set Point) (f : Point → ℝ),\n    IsOpen u → p ∈ u → ContDiffOn ℝ (↑(⊤ : ENat) : WithTop ENat) f u → partialY f p = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $f_y(p)=0$ and that $D=\\{z\\in U:f_y(z)\\ne0\\}$ is dense in $U$. The set $D$ is open by smoothness. In the coordinates of the question the characteristic map is $\\Phi(x,y)=(x,f(x,y))$. Its differential has rank one at $p$.",
+      "id": "rank-and-density",
+      "lean_fragment": "  let partialY : (Point → ℝ) → Point → ℝ :=\n    fun h p => deriv (fun t : ℝ => h (p.1, t)) p.2\n  ∀ (p : Point) (u : Set Point) (f : Point → ℝ),\n    IsOpen u → p ∈ u → ContDiffOn ℝ (↑(⊤ : ENat) : WithTop ENat) f u → partialY f p = 0 →\n    let regular : Set Point := {z ∈ u | partialY f z ≠ 0}\n    u ⊆ closure regular →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nQ(x,y)=\\frac{f(x,y)-f_x(x,y)\\bigl(x+f_x(x,y)\\bigr)}{f_y(x,y)},\\qquad (x,y)\\in D,\n$$",
+      "id": "quotient",
+      "lean_fragment": "    let regular : Set Point := {z ∈ u | partialY f z ≠ 0}\n    u ⊆ closure regular →\n    let quotient : Point → ℝ := fun z =>\n      (f z - partialX f z * (z.1 + partialX f z)) / partialY f z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has a smooth extension to an open neighborhood $V\\subseteq U$ of $p$. The extension must agree with $Q$ on $V\\cap D$.",
+      "id": "smooth-extension",
+      "lean_fragment": "    (∃ (v : Set Point) (g : Point → ℝ),\n      IsOpen v ∧ p ∈ v ∧ v ⊆ u ∧ ContDiffOn ℝ (↑(⊤ : ENat) : WithTop ENat) g v ∧\n        ∀ z ∈ v, z ∈ regular → g z = quotient z) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each finite word $\\alpha$ of coordinate directions in $\\{x,y\\}$, let $D_\\alpha Q$ be the iterated partial derivative, with the empty word giving $Q$.",
+      "id": "derivative-words",
+      "lean_fragment": "    let mixedPartial : List Bool → Point → ℝ := fun directions =>\n      directions.foldr (fun alongY h => if alongY then partialY h else partialX h) quotient",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There must be one radius $r>0$ with $B(p,r)\\subseteq U$ such that for each $\\alpha$ there exists a constant $C_\\alpha\\ge0$ satisfying\n$$\n\\begin{gathered}\n|D_\\alpha Q(z)|\\le C_\\alpha,\\\\",
+      "id": "common-radius-and-bounds",
+      "lean_fragment": "    (∃ r : ℝ, 0 < r ∧ Metric.ball p r ⊆ u ∧\n      ∀ directions : List Bool, ∃ C : ℝ, 0 ≤ C ∧\n        (∀ z ∈ Metric.ball p r, z ∈ regular → |mixedPartial directions z| ≤ C) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|\\begin{aligned}\n&D_\\alpha Q(w)-D_\\alpha Q(z)\\\\\n&-\\partial_x D_\\alpha Q(z)(w_x-z_x)\\\\\n&-\\partial_y D_\\alpha Q(z)(w_y-z_y)\n\\end{aligned}\\right|\\le C_\\alpha\\|w-z\\|_\\infty^2.\n\\end{gathered}\n$$\nfor all $z,w\\in B(p,r)\\cap D$.",
+      "id": "two-point-estimate",
+      "lean_fragment": "        (∀ z ∈ Metric.ball p r, z ∈ regular →\n          ∀ w ∈ Metric.ball p r, w ∈ regular →\n            |mixedPartial directions w - mixedPartial directions z -\n              mixedPartial (false :: directions) z * (w.1 - z.1) -\n              mixedPartial (true :: directions) z * (w.2 - z.2)| ≤\n              C * (dist z w)^2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that these estimates are necessary and sufficient for the extension.",
+      "id": "both-directions",
+      "lean_fragment": "    (∃ (v : Set Point) (g : Point → ℝ),\n      IsOpen v ∧ p ∈ v ∧ v ⊆ u ∧ ContDiffOn ℝ (↑(⊤ : ENat) : WithTop ENat) g v ∧\n        ∀ z ∈ v, z ∈ regular → g z = quotient z) ↔\n    (∃ r : ℝ, 0 < r ∧ Metric.ball p r ⊆ u ∧\n      ∀ directions : List Bool, ∃ C : ℝ, 0 ≤ C ∧\n        (∀ z ∈ Metric.ball p r, z ∈ regular → |mixedPartial directions z| ≤ C) ∧\n        (∀ z ∈ Metric.ball p r, z ∈ regular →\n          ∀ w ∈ Metric.ball p r, w ∈ regular →\n            |mixedPartial directions w - mixedPartial directions z -\n              mixedPartial (false :: directions) z * (w.1 - z.1) -\n              mixedPartial (true :: directions) z * (w.2 - z.2)| ≤\n              C * (dist z w)^2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d4a5430865f31f9407e18705b3d04b1e881f8097",
+  "reading": {
+    "en": {
+      "contribution": "The manuscript characterizes extendability by bounding every iterated coordinate derivative of the quotient and its first order Taylor remainder on the regular part of a common ball. It asks for both implications.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev derive the planar quotient and ask for its local smooth extension classification in Problem Seventy-Two of their 2026 preprint.",
+      "motivation": "At a rank-one point, the characteristic map determines the reconstructed matrix on nearby regular points. Smooth extension of the lower left entry governs which local characteristic data are admissible.",
+      "statement": "Describe all such smooth function germs at $p$ for which the quotient\n$$\nQ(x,y)=\\frac{f(x,y)-f_x(x,y)\\bigl(x+f_x(x,y)\\bigr)}{f_y(x,y)},\\qquad (x,y)\\in D,\n$$\nhas a smooth extension to an open neighborhood $V\\subseteq U$ of $p$. The extension must agree with $Q$ on $V\\cap D$.\n\nThe Lean formulation asks for both directions of the following criterion in terms of $Q$ on $D$. For each finite word $\\alpha$ of coordinate directions in $\\{x,y\\}$, let $D_\\alpha Q$ be the iterated partial derivative, with the empty word giving $Q$. There must be one radius $r>0$ with $B(p,r)\\subseteq U$ such that for each $\\alpha$ there exists a constant $C_\\alpha\\ge0$ satisfying\n$$\n\\begin{gathered}\n|D_\\alpha Q(z)|\\le C_\\alpha,\\\\\n\\left|\\begin{aligned}\n&D_\\alpha Q(w)-D_\\alpha Q(z)\\\\\n&-\\partial_x D_\\alpha Q(z)(w_x-z_x)\\\\\n&-\\partial_y D_\\alpha Q(z)(w_y-z_y)\n\\end{aligned}\\right|\\le C_\\alpha\\|w-z\\|_\\infty^2.\n\\end{gathered}\n$$\nfor all $z,w\\in B(p,r)\\cap D$. Here the ball and norm use the maximum of the absolute coordinate values. Show that these estimates are necessary and sufficient for the extension.",
+      "title": "Smooth extension at rank-one points of planar Nijenhuis characteristic maps"
+    },
+    "zh": {
+      "contribution": "稿件在同一个小球的正则部分，用商的各阶坐标偏导界和两点一阶泰勒余项界刻画光滑延拓性，并要求证明判据的两个方向。",
+      "credit": "博尔西诺夫、科尼亚耶夫和马特维耶夫推导了平面重构中的商，并在二〇二六年预印本第七十二题提出局部光滑延拓分类。",
+      "motivation": "平面特征映射在基点秩为一时，可利用附近正则点重构矩阵。矩阵左下项能否光滑延拓，决定哪些局部特征数据可用。",
+      "statement": "刻画满足上述条件的所有光滑函数芽，使得商\n$$\nQ(x,y)=\\frac{f(x,y)-f_x(x,y)\\bigl(x+f_x(x,y)\\bigr)}{f_y(x,y)},\\qquad (x,y)\\in D,\n$$\n可以光滑延拓到 $p$ 的某个开邻域 $V\\subseteq U$。延拓在 $V\\cap D$ 上须与 $Q$ 一致。\n\nLean 形式化要求证明以下由 $Q$ 在 $D$ 上的取值及偏导给出的判据。对由 $x,y$ 两个坐标方向组成的任意有限序列 $\\alpha$，记 $D_\\alpha Q$ 为相应的迭代偏导，空序列对应 $Q$。要求存在同一个半径 $r>0$，使 $B(p,r)\\subseteq U$，并且对每个 $\\alpha$ 都存在常数 $C_\\alpha\\ge0$，使所有 $z,w\\in B(p,r)\\cap D$ 满足\n$$\n\\begin{gathered}\n|D_\\alpha Q(z)|\\le C_\\alpha,\\\\\n\\left|\\begin{aligned}\n&D_\\alpha Q(w)-D_\\alpha Q(z)\\\\\n&-\\partial_x D_\\alpha Q(z)(w_x-z_x)\\\\\n&-\\partial_y D_\\alpha Q(z)(w_y-z_y)\n\\end{aligned}\\right|\\le C_\\alpha\\|w-z\\|_\\infty^2.\n\\end{gathered}\n$$\n球和范数均以坐标绝对值的最大值计算。证明这组估计是光滑延拓的充要条件。",
+      "title": "平面 Nijenhuis 特征映射秩一奇点的光滑延拓"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023432-E2B8-PlanarNijenhuisCharacteristicMapSmoothExtension",
+  "review_scope": {
+    "boundary_cases": "The base point has a zero denominator. Quotient values and iterated partials are read on the dense open regular set. Smoothness and equality across the singular set are captured by the extension witness.",
+    "correspondence": {
+      "conclusion": "The target requires a local smooth extension exactly when every iterated coordinate partial satisfies a uniform bound and a two-point Taylor remainder estimate on the regular part of a common ball.",
+      "correspondence": "The quotient agrees with the planar lower left matrix entry on page sixty-nine. The extension predicate expresses the page seventy request, and the manuscript specifies the derivative estimates as its classification criterion.",
+      "definitions": "The characteristic map keeps the first coordinate and applies the input function in its second component. The denominator is the second coordinate partial. Finite words encode iterated coordinate differentiation of the quotient.",
+      "hypotheses": "The real plane domain is open and contains the base point. The input is smooth there. The second partial vanishes at the base point and the points where it is nonzero are dense in the domain.",
+      "reviewer": "site-review-BpO-S7lb2mUDuUVUM1DWLmJpYKrPb9RPb6vVcrn0Mbk",
+      "scope": "This is the separately numbered planar local question with the first characteristic coefficient as a coordinate. Problem Sixty-Eight asks about general characteristic maps and Problem Seventy-Three asks for local normal forms.",
+      "source_statement": "Problem Seventy-Two on page seventy asks to describe all smooth two-variable functions for which the indicated quotient extends smoothly, with a vanishing second partial at the base point and a dense open regular locus."
+    },
+    "dependencies": "The source identification uses the characteristic map convention and planar reconstruction in Section Twelve. The target uses Mathlib coordinate derivatives, smoothness of all finite orders and the product metric.",
+    "domains": "All functions are real-valued on subsets of the real plane. The regular set is taken inside the input open set, and the extension and estimates are both local to that set.",
+    "nonvacuity": "The derivative of the square of the second coordinate vanishes at the origin and is nonzero on a dense open set. Its quotient extends smoothly, and adding one to that input yields an unbounded quotient.",
+    "preparer": "site-publication-d4a5430865f31f9407e18705b3d04b1e881f8097",
+    "reviewer": "site-review-BpO-S7lb2mUDuUVUM1DWLmJpYKrPb9RPb6vVcrn0Mbk",
+    "source_sha256": "cf398b54f02594ab2cf85dc3cf370dd39cc6ea0e7fc6d139ff7d2033580afc43",
+    "target_digest": "79e92b48953f75ccc0ffa2bd92bd420f4f146ff8c69566cccd43bf569965fa7f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section Twelve, Problem Seventy-Two, page seventy",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev and Matveev derive the lower left matrix entry from the characteristic map on its regular set and pose the planar extension problem. They also identify the earlier general extension problem.",
+    "revision": "d4a5430865f31f9407e18705b3d04b1e881f8097",
+    "sha256": "cf398b54f02594ab2cf85dc3cf370dd39cc6ea0e7fc6d139ff7d2033580afc43"
+  },
+  "source_digest": "cf398b54f02594ab2cf85dc3cf370dd39cc6ea0e7fc6d139ff7d2033580afc43",
+  "sources": {
+    "README.md": {
+      "sha256": "cf398b54f02594ab2cf85dc3cf370dd39cc6ea0e7fc6d139ff7d2033580afc43"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Point := ℝ × ℝ\n  let partialX : (Point → ℝ) → Point → ℝ :=\n    fun h p => deriv (fun t : ℝ => h (t, p.2)) p.1\n  let partialY : (Point → ℝ) → Point → ℝ :=\n    fun h p => deriv (fun t : ℝ => h (p.1, t)) p.2\n  ∀ (p : Point) (u : Set Point) (f : Point → ℝ),\n    IsOpen u → p ∈ u → ContDiffOn ℝ (↑(⊤ : ENat) : WithTop ENat) f u → partialY f p = 0 →\n    let regular : Set Point := {z ∈ u | partialY f z ≠ 0}\n    u ⊆ closure regular →\n    let quotient : Point → ℝ := fun z =>\n      (f z - partialX f z * (z.1 + partialX f z)) / partialY f z\n    let mixedPartial : List Bool → Point → ℝ := fun directions =>\n      directions.foldr (fun alongY h => if alongY then partialY h else partialX h) quotient\n    (∃ (v : Set Point) (g : Point → ℝ),\n      IsOpen v ∧ p ∈ v ∧ v ⊆ u ∧ ContDiffOn ℝ (↑(⊤ : ENat) : WithTop ENat) g v ∧\n        ∀ z ∈ v, z ∈ regular → g z = quotient z) ↔\n    (∃ r : ℝ, 0 < r ∧ Metric.ball p r ⊆ u ∧\n      ∀ directions : List Bool, ∃ C : ℝ, 0 ≤ C ∧\n        (∀ z ∈ Metric.ball p r, z ∈ regular → |mixedPartial directions z| ≤ C) ∧\n        (∀ z ∈ Metric.ball p r, z ∈ regular →\n          ∀ w ∈ Metric.ball p r, w ∈ regular →\n            |mixedPartial directions w - mixedPartial directions z -\n              mixedPartial (false :: directions) z * (w.1 - z.1) -\n              mixedPartial (true :: directions) z * (w.2 - z.2)| ≤\n              C * (dist z w)^2))\n",
+    "state": "preparing",
+    "target_digest": "79e92b48953f75ccc0ffa2bd92bd420f4f146ff8c69566cccd43bf569965fa7f"
+  },
+  "target_id": "proposition"
+}

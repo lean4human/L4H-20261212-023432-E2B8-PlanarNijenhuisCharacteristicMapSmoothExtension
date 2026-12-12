@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain may be shrunk around any chosen base point. Values assigned outside the open domain are irrelevant to local derivatives.",
+      "clause": "smooth-input",
+      "conclusion": "The quantified implication covers all local smooth germs under the chart hypotheses of Problem Seventy-Two.",
+      "definitions": "The product of two real lines models the chart. ContDiffOn at the embedded infinite order expresses smoothness of every finite order.",
+      "dependencies": "Mathlib supplies real product spaces, coordinate slice derivatives and the smoothness predicate on an open set.",
+      "hypotheses": "The domain is open, the base point belongs to it, and the input function is smooth all along this open set.",
+      "nonvacuity": "The entire plane and the square of the second coordinate give a smooth input and allow the origin as a singular base point.",
+      "quantifiers": "The target ranges over every base point, open domain containing that point, and real-valued function smooth on that domain.",
+      "scope_and_credit": "The paper asks about ordinary smooth functions of two variables. The embedded infinite order now represents exactly that regularity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base point is outside the regular set even if the singular set has many points arbitrarily near it.",
+      "clause": "rank-and-density",
+      "conclusion": "The Jacobian has rank one at the base point and full rank on the dense open set where the quotient is defined.",
+      "definitions": "The characteristic map keeps the first coordinate and uses the input function as its second. Its Jacobian determinant is the second partial derivative.",
+      "dependencies": "Continuity of the second coordinate partial on the open domain follows from input smoothness and gives openness of the regular set.",
+      "hypotheses": "The second partial vanishes at the base point and its nonzero locus inside the domain has closure containing the domain.",
+      "nonvacuity": "Every neighborhood of the base point meets the regular set because the base point belongs to the open domain and to the closure.",
+      "quantifiers": "The vanishing condition is imposed at the chosen base point and density is required throughout the chosen domain.",
+      "scope_and_credit": "Pages sixty-nine and seventy fix the first characteristic coefficient as a coordinate and assume a dense open regular locus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every use of the quotient and its derivatives in the criterion is local to the open regular set, away from the zero divisor.",
+      "clause": "quotient",
+      "conclusion": "The Lean quotient evaluates to the lower left entry obtained on the regular set by the planar reconstruction calculation.",
+      "definitions": "The numerator subtracts the first partial times the sum of the first coordinate and that same partial from the value of the function.",
+      "dependencies": "The target uses real division and coordinate slice derivatives. The companion matrix calculation supplies the source identification.",
+      "hypotheses": "Membership in the regular set ensures the second coordinate partial is a valid nonzero divisor.",
+      "nonvacuity": "The regular set intersects every sufficiently small ball at the base point, so the quotient contributes actual values to the criterion.",
+      "quantifiers": "At each regular point of the chosen domain the denominator is nonzero and the formula specifies a real value.",
+      "scope_and_credit": "The three source authors display this precise quotient on page sixty-nine and place it at the center of Problem Seventy-Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Agreement on a dense subset fixes the continuous extension at every point in its neighborhood, including singular points.",
+      "clause": "smooth-extension",
+      "conclusion": "The left side of the equivalence expresses local smooth extendability with no prescribed values outside the extension neighborhood.",
+      "definitions": "Extension means pointwise equality of the smooth function and the given quotient on the intersection with the regular locus.",
+      "dependencies": "Mathlib models the extension by a function on the ambient real plane with the embedded infinite smoothness order on its open neighborhood.",
+      "hypotheses": "The chosen neighborhood is open, contains the base point and lies within the input domain where the regular set is dense.",
+      "nonvacuity": "At the origin, the square of the second coordinate has a quotient equal to half that coordinate on the regular set and extends smoothly.",
+      "quantifiers": "There must exist an open neighborhood of the base point inside the original set and a real-valued function smooth there.",
+      "scope_and_credit": "Problem Seventy-Two asks for a local smooth extension across the zero set of the second coordinate partial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list is explicitly covered and gives bounds for the function values themselves, including near the singular set.",
+      "clause": "derivative-words",
+      "conclusion": "The empty list evaluates to the quotient and adding a direction to the front differentiates the existing iterate in that direction.",
+      "definitions": "The declaration uses a right fold of coordinate slice derivatives. A false entry means the first coordinate and a true entry means the second.",
+      "dependencies": "The fold iterates derivatives of one-variable coordinate slices and starts with the already defined quotient.",
+      "hypotheses": "The original quotient is smooth locally at every regular point because the partial derivatives are smooth and the denominator stays nonzero there.",
+      "nonvacuity": "The two one-letter words test both coordinate derivatives and the longer lists test every iterated partial needed for smoothness.",
+      "quantifiers": "The criterion tests every finite list of coordinate directions, with both letters permitted at each position and arbitrary length.",
+      "scope_and_credit": "The finite-word notation belongs to the manuscript criterion for the original smooth extension question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict positivity of the radius and density of the regular set ensure the estimates have a nonempty domain.",
+      "clause": "common-radius-and-bounds",
+      "conclusion": "The first part of the criterion bounds the absolute value of every mixed partial on the regular part of the common ball.",
+      "definitions": "The product metric uses the maximum of the two coordinate distances, and the scalar bound uses real absolute value.",
+      "dependencies": "Metric.ball on the product and the real absolute value implement precisely the ball and magnitude in the manuscript.",
+      "hypotheses": "The radius is positive and the entire open ball is contained in the original domain. The point used in the estimate must be regular.",
+      "nonvacuity": "The empty word bounds the quotient itself. An input equal to one plus the square of the second coordinate yields an unbounded quotient near the origin.",
+      "quantifiers": "One radius works for all derivative words. Each word has its own nonnegative constant, uniform for all regular points of that ball.",
+      "scope_and_credit": "The common radius and uniform bounds are ingredients of the formalization’s local criterion for the authors’ classification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At coincident points the remainder vanishes. The estimate also controls pairs in different components of the regular locus.",
+      "clause": "two-point-estimate",
+      "conclusion": "The absolute first order Taylor remainder is bounded by the word constant times the squared distance between the two points.",
+      "definitions": "The first order term uses the two next partials at the first point multiplied by the corresponding coordinate increments. The bound uses squared maximum distance.",
+      "dependencies": "Prepending a coordinate letter gives the needed next partial at the first point. The order of the coordinate differences agrees with the manuscript.",
+      "hypotheses": "Both points satisfy the regularity predicate and belong to the one ball already chosen for all derivative words.",
+      "nonvacuity": "The pair variables can approach a singular point through different regular components, so the estimate controls compatibility across the singular set.",
+      "quantifiers": "For each derivative word the same bound applies to every ordered pair of regular points in the common open ball.",
+      "scope_and_credit": "The manuscript proposes the two-point remainder estimate as a quantitative test on the original quotient and its regular derivatives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Everything is local at the chosen base point and the witnesses can be confined to arbitrarily small neighborhoods of that point.",
+      "clause": "both-directions",
+      "conclusion": "The equivalence would characterize exactly which admissible smooth function germs solve the extension condition of the original question.",
+      "definitions": "The left predicate is local smooth extension. The right predicate consists of uniform derivative bounds and two-point first order Taylor remainder bounds.",
+      "dependencies": "The claim is the single proposition in Target.lean and uses Mathlib definitions of differentiability, smoothness, closure and real metric.",
+      "hypotheses": "Both implications share the open domain, smooth input, vanishing second partial at the base point and dense regular locus.",
+      "nonvacuity": "The quotient for the square of the second coordinate extends, while adding one to that input gives a quotient unbounded near the origin.",
+      "quantifiers": "For each admissible smooth input germ, the equivalence includes the extension-to-estimates and estimates-to-extension implications.",
+      "scope_and_credit": "The source authors pose the classification on page seventy. The manuscript states the quantitative criterion and leaves its equivalence as the proof obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "28c4be9e37cf3624c31fe14f5c39e539064250b66f2c7e5c2169f772faa206ec",
+  "repository": "lean4human/L4H-20261212-023432-E2B8-PlanarNijenhuisCharacteristicMapSmoothExtension",
+  "reviewer_operation": "site-review-BpO-S7lb2mUDuUVUM1DWLmJpYKrPb9RPb6vVcrn0Mbk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original planar calculation on pages sixty-eight and sixty-nine fixes the sign convention, first characteristic coordinate, regular set and lower left quotient. The authors’ numbered question on page seventy requires a local smooth extension for exactly the germs characterized by that quotient. The frozen input and extension use smoothness of every finite order, and agreement is on the regular part of the chosen neighborhood. The formalization gives a classification test from regular data through both implications. The eight clauses cover the domain, rank, density, quotient, extension, derivative words, common radius and bounds, and the two-point remainder. The broader questions and the Hamiltonian reflection theorem have their own source locations.",
+  "source_digest": "cf398b54f02594ab2cf85dc3cf370dd39cc6ea0e7fc6d139ff7d2033580afc43",
+  "target_id": "proposition"
+}
