@@ -7,7 +7,7 @@ def wishpool_target_prop : Prop :=
   let partialY : (Point → ℝ) → Point → ℝ :=
     fun h p => deriv (fun t : ℝ => h (p.1, t)) p.2
   ∀ (p : Point) (u : Set Point) (f : Point → ℝ),
-    IsOpen u → p ∈ u → ContDiffOn ℝ ⊤ f u → partialY f p = 0 →
+    IsOpen u → p ∈ u → ContDiffOn ℝ (↑(⊤ : ENat) : WithTop ENat) f u → partialY f p = 0 →
     let regular : Set Point := {z ∈ u | partialY f z ≠ 0}
     u ⊆ closure regular →
     let quotient : Point → ℝ := fun z =>
@@ -15,7 +15,7 @@ def wishpool_target_prop : Prop :=
     let mixedPartial : List Bool → Point → ℝ := fun directions =>
       directions.foldr (fun alongY h => if alongY then partialY h else partialX h) quotient
     (∃ (v : Set Point) (g : Point → ℝ),
-      IsOpen v ∧ p ∈ v ∧ v ⊆ u ∧ ContDiffOn ℝ ⊤ g v ∧
+      IsOpen v ∧ p ∈ v ∧ v ⊆ u ∧ ContDiffOn ℝ (↑(⊤ : ENat) : WithTop ENat) g v ∧
         ∀ z ∈ v, z ∈ regular → g z = quotient z) ↔
     (∃ r : ℝ, 0 < r ∧ Metric.ball p r ⊆ u ∧
       ∀ directions : List Bool, ∃ C : ℝ, 0 ≤ C ∧

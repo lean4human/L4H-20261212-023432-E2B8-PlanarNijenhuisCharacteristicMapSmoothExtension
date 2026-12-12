@@ -36,3 +36,34 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     Let $U\subseteq\mathbb R^2$ be open, let $p\in U$, and let $f\colon U\to\mathbb R$ be smooth. Assume $f_y(p)=0$ and that $D=\{z\in U:f_y(z)\ne0\}$ is dense in $U$. The set $D$ is open by smoothness. In the coordinates of the question the characteristic map is $\Phi(x,y)=(x,f(x,y))$. Its differential has rank one at $p$.
+
+## Source attribution
+
+Authors: Alexey V. Bolsinov, Andrey Yu. Konyaev, Vladimir S. Matveev
+
+Location: Section Twelve, Problem Seventy-Two, page seventy
+
+Bolsinov, Konyaev and Matveev derive the lower left matrix entry from the characteristic map on its regular set and pose the planar extension problem. They also identify the earlier general extension problem.
+
+Previous manuscript commit: `8c2f931631d953dd03e9b2074d58f35e5139a3ce`
+
+## 中文题面
+
+刻画满足上述条件的所有光滑函数芽，使得商
+$$
+Q(x,y)=\frac{f(x,y)-f_x(x,y)\bigl(x+f_x(x,y)\bigr)}{f_y(x,y)},\qquad (x,y)\in D,
+$$
+可以光滑延拓到 $p$ 的某个开邻域 $V\subseteq U$。延拓在 $V\cap D$ 上须与 $Q$ 一致。
+
+Lean 形式化要求证明以下由 $Q$ 在 $D$ 上的取值及偏导给出的判据。对由 $x,y$ 两个坐标方向组成的任意有限序列 $\alpha$，记 $D_\alpha Q$ 为相应的迭代偏导，空序列对应 $Q$。要求存在同一个半径 $r>0$，使 $B(p,r)\subseteq U$，并且对每个 $\alpha$ 都存在常数 $C_\alpha\ge0$，使所有 $z,w\in B(p,r)\cap D$ 满足
+$$
+\begin{gathered}
+|D_\alpha Q(z)|\le C_\alpha,\\
+\left|\begin{aligned}
+&D_\alpha Q(w)-D_\alpha Q(z)\\
+&-\partial_x D_\alpha Q(z)(w_x-z_x)\\
+&-\partial_y D_\alpha Q(z)(w_y-z_y)
+\end{aligned}\right|\le C_\alpha\|w-z\|_\infty^2.
+\end{gathered}
+$$
+球和范数均以坐标绝对值的最大值计算。证明这组估计是光滑延拓的充要条件。
